@@ -1,0 +1,165 @@
+{
+  "data": "synthetic (generated in log_miner/generator.py, fixed seeds)",
+  "scoring_unit": "per log line",
+  "dataset": {
+    "train_sessions": 8000,
+    "validation_sessions": 2500,
+    "test_sessions": 4000,
+    "train_lines": 63757,
+    "validation_lines": 20098,
+    "test_lines": 32167,
+    "total_lines": 116022,
+    "validation_anomalous_lines": 427,
+    "test_anomalous_lines": 736,
+    "test_anomaly_prevalence": 0.022880591910964653,
+    "anomalous_session_rate_val_test": 0.14,
+    "services": 6
+  },
+  "template_mining": {
+    "true_templates_in_train": 37,
+    "true_templates_defined": 37,
+    "mined_templates": 36,
+    "exact_match_recovered": 35,
+    "exact_match_rate": 0.9459459459459459,
+    "cluster_purity": 0.9907461141521715
+  },
+  "tuning": {
+    "weights_rarity_transition_numeric": [
+      0.2,
+      0.4,
+      0.4
+    ],
+    "threshold": 0.27959840914413014,
+    "validation": {
+      "precision": 0.9106753812636166,
+      "recall": 0.9789227166276346,
+      "f1": 0.943566591422122,
+      "tp": 418,
+      "fp": 41,
+      "fn": 9,
+      "tn": 19630
+    }
+  },
+  "test_detector": {
+    "precision": 0.915057915057915,
+    "recall": 0.9660326086956522,
+    "f1": 0.9398545935228024,
+    "tp": 711,
+    "fp": 66,
+    "fn": 25,
+    "tn": 31365,
+    "roc_auc": 0.9985762031530765,
+    "pr_auc": 0.9454895196081522
+  },
+  "test_baseline_keyword": {
+    "precision": 0.9746376811594203,
+    "recall": 0.3654891304347826,
+    "f1": 0.5316205533596837,
+    "tp": 269,
+    "fp": 7,
+    "fn": 467,
+    "tn": 31424,
+    "roc_auc": 0.6826332101857346,
+    "pr_auc": 0.3939516857390858
+  },
+  "test_per_type_recall_detector": {
+    "error_burst": {
+      "recall": 1.0,
+      "lines": 269,
+      "detected": 269
+    },
+    "exfiltration": {
+      "recall": 0.875,
+      "lines": 120,
+      "detected": 105
+    },
+    "latency_spike": {
+      "recall": 0.9137931034482759,
+      "lines": 116,
+      "detected": 106
+    },
+    "rare_template": {
+      "recall": 1.0,
+      "lines": 145,
+      "detected": 145
+    },
+    "sequence_violation": {
+      "recall": 1.0,
+      "lines": 86,
+      "detected": 86
+    }
+  },
+  "test_per_type_recall_baseline": {
+    "error_burst": {
+      "recall": 1.0,
+      "lines": 269,
+      "detected": 269
+    },
+    "exfiltration": {
+      "recall": 0.0,
+      "lines": 120,
+      "detected": 0
+    },
+    "latency_spike": {
+      "recall": 0.0,
+      "lines": 116,
+      "detected": 0
+    },
+    "rare_template": {
+      "recall": 0.0,
+      "lines": 145,
+      "detected": 0
+    },
+    "sequence_violation": {
+      "recall": 0.0,
+      "lines": 86,
+      "detected": 0
+    }
+  },
+  "example_lines": {
+    "normal": "2026-12-01T00:00:00 INFO api-gateway trace=728323d9ca9bf6a4 received request method=PUT path=/api/v1/refunds from 10.5.146.240 user=u3203 host=host-01 latency_ms=14 bytes=213",
+    "error_burst": "2026-12-01T00:06:52 ERROR payments trace=0139499859c00218 upstream payment gateway error order=ord-890370 status 502 retry budget exhausted latency_ms=1376 bytes=204",
+    "exfiltration": "2026-12-01T00:02:16 INFO api-gateway trace=78a79a5a6311140c request completed path=/api/v1/refunds status=200 user=u29049 region=eu-west-1 latency_ms=76 bytes=91926",
+    "latency_spike": "2026-12-01T00:01:49 INFO auth trace=25607ec1c58957a3 bearer token validated for user=u67417 session=5a6781d12a49 scope orders read latency_ms=233 bytes=402",
+    "rare_template": "2026-12-01T00:00:10 WARN auth trace=676a94de802d9c14 forged signature token presented for user=u81494 from 10.4.153.161 verification skipped latency_ms=15 bytes=432",
+    "sequence_violation": "2026-12-01T00:00:29 INFO payments trace=391dca540d0a68c5 payment capture settled order=ord-246643 amount 8696 batch 292 settlement window nightly latency_ms=128 bytes=705"
+  },
+  "mined_templates": [
+    "<*> INFO api-gateway trace=<*> health probe ok component=<*> host=<*> latency_ms=<*> bytes=<*>",
+    "<*> INFO api-gateway trace=<*> received request method=<*> path=<*> from <*> user=<*> host=<*> latency_ms=<*> bytes=<*>",
+    "<*> INFO auth trace=<*> bearer token validated for user=<*> session=<*> scope orders read latency_ms=<*> bytes=<*>",
+    "<*> INFO orders trace=<*> order created order=<*> user=<*> items <*> total amount <*> currency INR latency_ms=<*> bytes=<*>",
+    "<*> INFO inventory trace=<*> inventory reserved order=<*> sku=<*> quantity <*> warehouse=<*> latency_ms=<*> bytes=<*>",
+    "<*> INFO payments trace=<*> payment authorisation approved order=<*> amount <*> method=<*> gateway ref <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO payments trace=<*> payment capture settled order=<*> amount <*> batch <*> settlement window nightly latency_ms=<*> bytes=<*>",
+    "<*> INFO inventory trace=<*> inventory committed order=<*> sku=<*> quantity <*> bin location <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO notifications trace=<*> notification queued user=<*> channel=<*> template=<*> priority normal latency_ms=<*> bytes=<*>",
+    "<*> INFO notifications trace=<*> notification delivered user=<*> channel=<*> provider=<*> message ref <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO api-gateway trace=<*> request completed path=<*> status=<*> user=<*> region=<*> latency_ms=<*> bytes=<*>",
+    "<*> INFO inventory trace=<*> stock availability checked sku=<*> warehouse=<*> available units <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO orders trace=<*> order history listed for user=<*> page <*> results <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO orders trace=<*> order status queried order=<*> state shipped carrier=<*> latency_ms=<*> bytes=<*>",
+    "<*> INFO auth trace=<*> login attempt started for user=<*> from <*> device=<*> latency_ms=<*> bytes=<*>",
+    "<*> INFO auth trace=<*> access token issued for user=<*> session=<*> expires minutes <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO notifications trace=<*> notification content rendered template=<*> locale en-IN variables <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO orders trace=<*> order dispatched order=<*> warehouse=<*> carrier=<*> parcels <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO api-gateway trace=<*> cache <*> key=<*> shard=<*> <*> <*> <*> latency_ms=<*> bytes=<*>",
+    "<*> WARN payments trace=<*> payment declined order=<*> amount <*> issuer code <*> method=<*> latency_ms=<*> bytes=<*>",
+    "<*> INFO orders trace=<*> order cancelled order=<*> reason payment declined refund not required latency_ms=<*> bytes=<*>",
+    "<*> INFO inventory trace=<*> inventory reservation released order=<*> sku=<*> quantity <*> reason cancelled latency_ms=<*> bytes=<*>",
+    "<*> INFO payments trace=<*> refund initiated order=<*> amount <*> destination original instrument latency_ms=<*> bytes=<*>",
+    "<*> INFO payments trace=<*> refund completed order=<*> amount <*> bank reference <*> eta days <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO payments trace=<*> fraud screening passed order=<*> risk score <*> model version <*> latency_ms=<*> bytes=<*>",
+    "<*> WARN notifications trace=<*> notification delivery failed user=<*> channel=<*> provider=<*> will retry latency_ms=<*> bytes=<*>",
+    "<*> INFO auth trace=<*> refresh token rotated for user=<*> session=<*> generation <*> latency_ms=<*> bytes=<*>",
+    "<*> WARN auth trace=<*> login failed for user=<*> from <*> reason invalid credentials attempts <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO auth trace=<*> user signed out user=<*> session=<*> device=<*> latency_ms=<*> bytes=<*>",
+    "<*> WARN inventory trace=<*> low stock warning sku=<*> warehouse=<*> remaining units <*> reorder point <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO inventory trace=<*> stock replenished sku=<*> warehouse=<*> received units <*> supplier=<*> latency_ms=<*> bytes=<*>",
+    "<*> INFO api-gateway trace=<*> configuration reloaded version <*> source config service host=<*> latency_ms=<*> bytes=<*>",
+    "<*> ERROR payments trace=<*> upstream payment gateway error order=<*> status <*> retry budget exhausted latency_ms=<*> bytes=<*>",
+    "<*> WARN api-gateway trace=<*> rate limit exceeded for client <*> quota <*> window seconds <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO payments trace=<*> settlement batch reconciled batch <*> transactions <*> total amount <*> latency_ms=<*> bytes=<*>",
+    "<*> INFO api-gateway trace=<*> cache eviction sweep removed entries count <*> shard=<*> reason memory pressure latency_ms=<*> bytes=<*>"
+  ]
+}
